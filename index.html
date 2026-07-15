@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Officeworks · Buyer Requirements &amp; WIP Critical Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1219;--sf:#1a1f2e;--el:#242b3d;--bd:#2d3548;
+  --tx:#e2e8f0;--mt:#94a3b8;--ln:#64748b;
+  --gn:#10b981;--am:#f59e0b;--rd:#ef4444;--bl:#3b82f6;
+  --pp:#8b5cf6;--cy:#06b6d4;--or:#f97316;--yw:#fbbf24;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);font-size:13px;min-height:100vh}
+.d{max-width:1400px;margin:0 auto;padding:16px}
+
+/* ── HEADER ── */
+.hd{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--sf);border:1px solid var(--bd);border-radius:12px;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.hd-l{display:flex;align-items:center;gap:10px}
+.ow-badge{background:linear-gradient(135deg,#00bfff,#0066cc);color:#fff;font-size:10px;font-weight:800;padding:3px 10px;border-radius:10px;letter-spacing:.5px}
+.hd-n{font-size:15px;font-weight:800}
+.hd-n span{color:var(--mt);font-weight:400;font-size:11px;margin-left:6px}
+.hd-r{display:flex;align-items:center;gap:8px}
+.pill{font-size:9px;font-weight:700;padding:3px 10px;border-radius:20px}
+.pill-rd{background:rgba(239,68,68,.15);color:var(--rd)}
+.pill-gn{background:rgba(16,185,129,.15);color:var(--gn)}
+.pill-am{background:rgba(245,158,11,.15);color:var(--am)}
+
+/* ── INTRO CARD ── */
+.intro{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:18px 22px;margin-bottom:14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.intro-item{display:flex;flex-direction:column;gap:6px}
+.intro-item .label{font-size:9px;font-weight:700;color:var(--ln);text-transform:uppercase;letter-spacing:.8px}
+.intro-item .val{font-size:13px;font-weight:600;color:var(--tx)}
+.intro-item .sub{font-size:10px;color:var(--mt)}
+.intro-item.rd .val{color:var(--rd)}
+.intro-item.gn .val{color:var(--gn)}
+.intro-item.am .val{color:var(--am)}
+
+/* ── FILTER BAR ── */
+.fb{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--sf);border:1px solid var(--bd);border-radius:10px;margin-bottom:12px;flex-wrap:wrap}
+.fb label{font-size:10px;font-weight:700;color:var(--mt);text-transform:uppercase;letter-spacing:.5px}
+.fb-sep{color:var(--bd);margin:0 2px}
+.fbtn{padding:5px 14px;border-radius:20px;font-size:10px;font-weight:700;cursor:pointer;border:1px solid var(--bd);background:var(--el);color:var(--mt);font-family:'Inter',sans-serif;transition:all .15s;white-space:nowrap}
+.fbtn:hover{border-color:var(--cy);color:var(--tx)}
+.fbtn.active{background:var(--cy);color:#fff;border-color:var(--cy)}
+.fbtn.rd{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:var(--rd)}
+.fbtn.rd.active{background:var(--rd);color:#fff}
+.srch{flex:1;min-width:180px;display:flex;align-items:center;gap:7px;background:var(--el);border:1px solid var(--bd);border-radius:8px;padding:6px 12px}
+.srch input{background:none;border:none;outline:none;color:var(--tx);font-family:'Inter',sans-serif;font-size:12px;flex:1}
+.srch input::placeholder{color:var(--ln)}
+
+/* ── STAT BARS ── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.stat-card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.stat-card .num{font-size:26px;font-weight:800}
+.stat-card .num.rd{color:var(--rd)}
+.stat-card .num.gn{color:var(--gn)}
+.stat-card .num.am{color:var(--am)}
+.stat-card .num.bl{color:var(--bl)}
+.stat-card .lbl{font-size:10px;color:var(--mt);font-weight:600}
+.stat-card .sub{font-size:9px;color:var(--ln)}
+
+/* ── MAIN LAYOUT ── */
+.main{display:grid;grid-template-columns:1fr 340px;gap:12px;align-items:start}
+
+/* ── REQ TABLE ── */
+.req-card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.rc-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.02)}
+.rc-title{font-size:12px;font-weight:800}
+.rc-sub{font-size:10px;color:var(--mt);margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:11px}
+thead th{text-align:left;padding:9px 12px;font-size:9px;font-weight:700;color:var(--ln);text-transform:uppercase;letter-spacing:.6px;background:var(--el);border-bottom:1px solid var(--bd);white-space:nowrap}
+thead th:nth-child(1){width:30%}
+thead th:nth-child(2){width:14%}
+thead th:nth-child(3){width:14%}
+thead th:nth-child(4){width:18%}
+thead th:nth-child(5){width:14%}
+thead th:nth-child(6){width:10%}
+tbody tr{border-bottom:1px solid rgba(255,255,255,.04);transition:background .1s}
+tbody tr:hover{background:rgba(255,255,255,.03)}
+tbody td{padding:9px 12px;vertical-align:top;line-height:1.5}
+tbody td:first-child{font-weight:600}
+.td-cat{display:inline-block;font-size:8px;font-weight:700;padding:2px 7px;border-radius:6px;margin-bottom:3px}
+.c-hi{background:rgba(239,68,68,.12);color:var(--rd)}
+.c-me{background:rgba(245,158,11,.12);color:var(--am)}
+.c-lo{background:rgba(16,185,129,.12);color:var(--gn)}
+.c-s1{background:rgba(6,182,212,.12);color:var(--cy)}
+.c-s2{background:rgba(139,92,246,.12);color:var(--pp)}
+.c-na{background:rgba(100,116,139,.12);color:var(--ln)}
+.req-tag{display:inline-block;font-size:8px;font-weight:700;padding:2px 7px;border-radius:6px;margin:1px 2px 1px 0;background:rgba(6,182,212,.1);color:var(--cy);border:1px solid rgba(6,182,212,.2)}
+.gate-badge{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:700;padding:2px 8px;border-radius:8px;margin:1px 0}
+.gate-badge.g1{background:rgba(16,185,129,.12);color:var(--gn)}
+.gate-badge.g2{background:rgba(6,182,212,.12);color:var(--cy)}
+.gate-badge.g3{background:rgba(245,158,11,.12);color:var(--am)}
+.gate-badge.g4{background:rgba(139,92,246,.12);color:var(--pp)}
+.gate-badge.g5{background:rgba(249,115,22,.12);color:var(--or)}
+.gate-badge.pp{background:rgba(239,68,68,.15);color:var(--rd);border:1px solid rgba(239,68,68,.3)}
+.gate-badge.fi{background:rgba(100,116,139,.1);color:var(--ln)}
+.gate-badge.all{background:rgba(255,255,255,.07);color:var(--mt)}
+.pen-tag{display:inline-block;font-size:8px;font-weight:700;padding:2px 7px;border-radius:6px}
+.pen-rej{background:rgba(239,68,68,.12);color:var(--rd);border:1px solid rgba(239,68,68,.25)}
+.pen-cost{background:rgba(245,158,11,.12);color:var(--am);border:1px solid rgba(245,158,11,.25)}
+.pen-warn{background:rgba(251,191,36,.1);color:#fbbf24;border:1px solid rgba(251,191,36,.2)}
+.pen-hold{background:rgba(139,92,246,.1);color:var(--pp);border:1px solid rgba(139,92,246,.2)}
+.crit-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
+.crit-dot.rd{background:var(--rd);box-shadow:0 0 6px rgba(239,68,68,.6)}
+.crit-dot.am{background:var(--am);box-shadow:0 0 6px rgba(245,158,11,.6)}
+.crit-dot.gn{background:var(--gn);box-shadow:0 0 6px rgba(16,185,129,.4)}
+.row-critical{background:rgba(239,68,68,.04)}
+.row-critical td:first-child{color:var(--rd)}
+
+/* ── SIDEBAR ── */
+.side{display:flex;flex-direction:column;gap:12px}
+
+/* ── CRITICAL STAGES ── */
+.crit-card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.crit-head{padding:11px 16px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:8px}
+.crit-head .crit-dot{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:rgba(239,68,68,.15);font-size:11px}
+.crit-title{font-size:11px;font-weight:800}
+.crit-sub{font-size:9px;color:var(--mt)}
+.crit-list{padding:10px}
+.crit-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:11px}
+.crit-row:last-child{border-bottom:none}
+.crit-row .ci{display:flex;flex-direction:column;gap:2px;flex:1}
+.crit-row .ci-n{font-weight:700;font-size:12px}
+.crit-row .ci-d{font-size:10px;color:var(--mt);line-height:1.4}
+.crit-row .ci-g{font-size:9px;font-weight:700;padding:2px 7px;border-radius:8px;flex-shrink:0}
+.crit-row .ci-g.rd{background:rgba(239,68,68,.12);color:var(--rd)}
+.crit-row .ci-g.am{background:rgba(245,158,11,.12);color:var(--am)}
+.crit-row .ci-g.pp{background:rgba(249,115,22,.12);color:var(--or)}
+
+/* ── PENALTY MATRIX ── */
+.pen-card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.pen-head{padding:11px 16px;border-bottom:1px solid var(--bd);font-size:11px;font-weight:800;display:flex;align-items:center;gap:8px}
+.pen-head svg{color:var(--rd)}
+.pen-body{padding:10px 14px;display:flex;flex-direction:column;gap:8px}
+.pen-row{display:flex;align-items:flex-start;gap:10px;padding:10px;background:var(--el);border-radius:8px;border-left:3px solid}
+.pen-row.rej{border-color:var(--rd)}
+.pen-row.cost{border-color:var(--am)}
+.pen-row.warn{border-color:var(--yw)}
+.pen-row.hold{border-color:var(--pp)}
+.pen-row .pen-icon{font-size:14px;flex-shrink:0;margin-top:1px}
+.pen-row .pen-c{flex:1}
+.pen-row .pen-t{font-weight:700;font-size:11px;margin-bottom:2px}
+.pen-row .pen-d{font-size:10px;color:var(--mt);line-height:1.4}
+.pen-row .pen-lvl{font-size:8px;font-weight:700;padding:2px 7px;border-radius:8px;flex-shrink:0;align-self:flex-start;margin-top:1px}
+.pen-row .pen-lvl.cr{background:rgba(239,68,68,.12);color:var(--rd)}
+.pen-row .pen-lvl.mj{background:rgba(245,158,11,.12);color:var(--am)}
+.pen-row .pen-lvl.mn{background:rgba(16,185,129,.12);color:var(--gn)}
+
+/* ── LEGEND ── */
+.leg-card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:12px 16px}
+.leg-title{font-size:10px;font-weight:700;color:var(--mt);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.leg-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:10px}
+.leg-item{display:flex;align-items:center;gap:7px}
+.leg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.leg-sep{margin:10px 0;border:none;border-top:1px solid var(--bd)}
+.leg-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0}
+.leg-row .leg-l{color:var(--mt)}
+
+/* ── OW DOCS ── */
+.doc-card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.doc-head{padding:11px 16px;border-bottom:1px solid var(--bd);font-size:11px;font-weight:800}
+.doc-body{padding:10px 14px;display:flex;flex-direction:column;gap:7px}
+.doc-item{display:flex;align-items:flex-start;gap:9px;padding:8px;background:var(--el);border-radius:7px;font-size:10px;cursor:default}
+.doc-item .doc-icon{font-size:16px;flex-shrink:0}
+.doc-item .doc-t{font-weight:700;color:var(--tx)}
+.doc-item .doc-s{color:var(--mt);margin-top:1px}
+
+/* ── SEARCH HIGHLIGHT ── */
+mark{background:rgba(251,191,36,.25);color:inherit;border-radius:2px;padding:0 1px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .main{grid-template-columns:1fr}
+  .intro{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .intro{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  table{font-size:10px}
+}
+</style>
+</head>
+<body>
+<div class="d">
+
+<!-- HEADER -->
+<div class="hd">
+  <div class="hd-l">
+    <div class="ow-badge">OFFICEWORKS</div>
+    <div class="hd-n">
+      Buyer Requirements &amp; WIP Critical Map
+      <span>Supplier Manual v1–v4 · Hardgoods WIP Overlay</span>
+    </div>
+  </div>
+  <div class="hd-r">
+    <div class="pill pill-rd">⚠ 7 Critical Stages</div>
+    <div class="pill pill-am">⏱ 3 BOT Gates</div>
+    <div class="pill pill-gn">✓ 6 Penalty Types</div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div class="intro">
+  <div class="intro-item rd">
+    <span class="label">Source Document</span>
+    <span class="val">Officeworks Supplier Manual</span>
+    <span class="sub">Stationery · Furniture · Electrical · Foodware · Mould Prevention · Testing &amp; Inspection V4 May 2019</span>
+  </div>
+  <div class="intro-item gn">
+    <span class="label">Mapped to WIP</span>
+    <span class="val">19 Product Types · 7 Categories</span>
+    <span class="sub">OW requirements overlaid on Air8 hardgoods production gate flow</span>
+  </div>
+  <div class="intro-item am">
+    <span class="label">Purpose</span>
+    <span class="val">Client Pain Point Resolution</span>
+    <span class="sub">Helps buyers and suppliers understand which OW requirement maps to which production stage</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-card">
+    <div class="num rd">17</div>
+    <div class="lbl">Total OW Requirements</div>
+    <div class="sub">Spanning testing · inspection · compliance · docs</div>
+  </div>
+  <div class="stat-card">
+    <div class="num am">7</div>
+    <div class="lbl">Critical Risk Requirements</div>
+    <div class="sub">Fail = immediate order rejection or legal exposure</div>
+  </div>
+  <div class="stat-card">
+    <div class="num bl">3</div>
+    <div class="lbl">BOT (Bottleneck) Gates</div>
+    <div class="sub">Longest lead time · cannot compress · seasonal risk</div>
+  </div>
+  <div class="stat-card">
+    <div class="num gn">6</div>
+    <div class="lbl">Penalty Types</div>
+    <div class="sub">Rejection · cost liability · commercial decision · hold · ACL risk</div>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="fb">
+  <label>Filter:</label>
+  <button class="fbtn active" data-filter="all">All (17)</button>
+  <button class="fbtn" data-filter="critical">⚠ Critical Risk</button>
+  <button class="fbtn" data-filter="testing">🧪 Testing</button>
+  <button class="fbtn" data-filter="inspection">🔍 Inspection</button>
+  <button class="fbtn" data-filter="compliance">📋 Compliance Docs</button>
+  <button class="fbtn" data-filter="safety">⚡ Safety</button>
+  <span class="fb-sep">|</span>
+  <label>Gate:</label>
+  <button class="fbtn" data-gate="all">All</button>
+  <button class="fbtn" data-gate="G1">G1</button>
+  <button class="fbtn" data-gate="G2">G2</button>
+  <button class="fbtn" data-gate="G3">G3</button>
+  <button class="fbtn" data-gate="G4">G4</button>
+  <button class="fbtn" data-gate="PP">★ PP</button>
+  <button class="fbtn" data-gate="FI">FI</button>
+  <span class="fb-sep">|</span>
+  <div class="srch">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="searchInput" placeholder="Search requirements..."/>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="main">
+
+  <!-- LEFT: REQ TABLE -->
+  <div class="req-card">
+    <div class="rc-head">
+      <div>
+        <div class="rc-title">📋 Officeworks Buyer Requirements — WIP Gate Mapping</div>
+        <div class="rc-sub">Critical risk rows highlighted red · click column headers to sort</div>
+      </div>
+    </div>
+    <table id="reqTable">
+      <thead>
+        <tr>
+          <th>OW Requirement</th>
+          <th>Risk Level</th>
+          <th>OW Reference</th>
+          <th>WIP Gate</th>
+          <th>Penalty / Failure</th>
+          <th>⚠</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- ─── ROW 1 ─── -->
+        <tr class="row-critical" data-cat="testing" data-gate="PP" data-risk="critical">
+          <td>
+            <span class="crit-dot rd"></span>
+            <span class="td-cat c-hi">CRITICAL</span><br>
+            <strong>Australian Mandatory Standards — Compliance</strong><br>
+            <span style="font-size:10px;color:var(--mt)">Product must meet applicable Australian mandatory standards, bans, and regulations. Test report must be submitted as evidence. No exceptions.</span>
+          </td>
+          <td><span class="req-tag">Legal Binding</span><br><span class="req-tag">High Risk</span></td>
+          <td>
+            <span style="font-size:10px;color:var(--mt)">Testing &amp; Inspection V4<br>Sec 5.2 · Clause 5(e)</span><br>
+            <span style="font-size:9px;color:var(--ln)">ACL — mandatory</span>
+          </td>
+          <td>
+            <span class="gate-badge pp">★ PP Sample</span><br>
+            <span style="font-size:9px;color:var(--mt)">Pre-mass production</span><br>
+            <span style="font-size:9px;color:var(--am)">Also: G3 (safety tests)</span>
+          </td>
+          <td>
+            <span class="pen-tag pen-rej">ORDER REJECTED</span><br>
+            <span style="font-size:9px;color:var(--mt)">Cannot proceed to shipment</span><br>
+            <span class="pen-tag pen-cost">Re-test @ supplier cost</span>
+          </td>
+          <td>🔴</td>
+        </tr>
+
+        <!-- ─── ROW 2 ─── -->
+        <tr data-cat="safety" data-gate="PP" data-risk="critical">
+          <td>
+            <span class="crit-dot rd"></span>
+            <span class="td-cat c-hi">CRITICAL</span><br>
+            <strong>Product Safety — Australian Consumer Law</strong><br>
+            <span style="font-size:10px;color:var(--mt)">All high-risk products (electrical, children's, food, chemicals) must be fit for intended use, withstand reasonable abuse, and be safe. Evidence required.</span>
+          </td>
+          <td><span class="req-tag">Legal Binding</span><br><span class="req-tag">High Risk</span></td>
+          <td>
+            <span style="font-size:10px;color:var(--mt)">ACL · Sec 5.2</span><br>
+            <span style="font-size:9px;color:var(--ln)">Standard Supply Terms</span>
+          </td>
+          <td>
+            <span class="gate-badge pp">★ PP Sample</span><br>
+            <span style="font-size:9px;color:var(--mt)">Written sign-off required</span>
+          </td>
+          <td>
+            <span class="pen-tag pen-rej">ORDER REJECTED</span><br>
+            <span class="pen-tag pen-hold">COMMERCIAL DECISION</span><br>
+            <span style="font-size:9px;color:var(--rd)">ACL liability · reputational damage</span>
+          </td>
+          <td>🔴</td>
+        </tr>
+
+        <!-- ─── ROW 3 ─── -->
+        <tr class="row-critical" data-cat="testing" data-gate="G3" data-risk="critical">
+          <td>
+            <span class="crit-dot am"></span>
+            <span class="td-cat c-hi">CRITICAL</span><br>
+            <strong>REACH / Heavy Metal Compliance Test</strong><br>
+            <span style="font-size:10px;color:var(--mt)">Cr VI, nickel, lead, cadmium test report required before bulk finishing/surface treatment. Applies to ALL metal artware, furniture hardware, jewellery, children's items.</span>
+          </td>
+          <td><span class="req-tag">Chemical Safety</span><br><span class="req-tag">High Risk</span></td>
+          <td>
+            <span style="font-size:10px;color:var(--mt)">Testing &amp; Inspection V4</span><br>
+            <span style="font-size:9px;color:var(--ln)">ASTM F963 · EN71-3 · AS/NZS 8124</span>
+          </td>
+          <td>
+            <span class="gate-badge g3">G3 · Heavy Metal Test</span><br>
+            <span style="font-size:9px;color:var(--mt)">Before bulk finishing</span><br>
+            <span style="font-size:9px;color:var(--am)">⚠ 3–5 days lead time</span>
+          </td>
+          <td>
+            <span class="pen-tag pen-rej">SHIPMENT BLOCKED</span><br>
+            <span class="pen-tag pen-cost">Re-test @ supplier cost</span><br>
+            <span style="font-size:9px;color:var(--rd)">Cannot start bulk finishing</span>
+          </td>
+          <td>🔴</td>
+        </tr>
+
+        <!-- ─── ROW 4 ─── -->
+        <tr class="row-critical" data-cat="testing" data-gate="G3" data-risk="critical">
+          <td>
+            <span class="crit-dot am"></span>
+            <span class="td-cat c-hi">CRITICAL</span><br>
+            <strong>Formaldehyde / VOC Pre-Production Test</strong><br>
+            <span style="font-size:10px;color:var(--mt)">CARB Phase 2 / EU E1 / JIS F★★★★ required for composite wood (MDF, plywood, particleboard). MUST START DAY 1 OF PRODUCTION — cannot compress timeline.</span>
+          </td>
+          <td><span class="req-tag">Chemical Safety</span><br><span class="req-tag">High Risk</span></td>
+          <td>
+            <span style="font-size:10px;color:var(--mt)">Furniture QA Guide Sec 4</span><br>
+            <span style="font-size:9px;color:var(--ln)">CARB Phase 2 · 7–14 days</span>
+          </td>
+          <td>
+            <span class="gate-badge g3">G3 · Formaldehyde/VOC</span><br>
+            <span style="font-size:9px;color:var(--rd)">⚠ BOT — MUST start Day 1</span><br>
+            <span style="font-size:9px;color:var(--am)">Lead time: 7–14 days</span>
+          </td>
+          <td>
+            <span class="pen-tag pen-rej">ORDER REJECTED</span><br>
+            <span class="pen-tag pen-cost">Re-test @ supplier cost</span><br>
+            <span class="pen-tag pen-hold">COMMERCIAL DECISION</span>
+          </td>
+          <td>🔴</td>
+        </tr>
+
+        <!-- ─── ROW 5 ─── -->
+        <tr class="row-critical" data-cat="testing" data-gate="G3" data-risk="critical">
+          <td>
+            <span class="crit-dot am"></span>
+            <span class="td-cat c-hi">CRITICAL</span><br>
+            <strong>Salt Spray + UV Weathering Test (Outdoor Furniture)</strong><br>
+            <span style="font-size:10px;color:var(--mt)">ASTM B117 min 500 hrs (21 days) + UV AATCC 16/EN ISO 105-B02. MUST START DAY 1 — cannot compress. Steel/ outdoor furniture only.</span>
+          </td>
+          <td><span class="req-tag">Environmental Durability</span><br><span class="req-tag">High Risk</span></td>
+          <td>
+            <span style="font-size:10px;color:var(--mt)">Outdoor Furniture QA Guide</span><br>
+            <span style="font-size:9px;color:var(--rd)">⚠ BOT · 21-day critical path</span>
+          </td>
+          <td>
+            <span class="gate-badge g3">G3 · Salt Spray + UV</span><br>
+            <span style="font-size:9px;color:var(--rd)">⚠ BOT — cannot compress</span><br>
+            <span style="font-size:9px;color:var(--rd)">Lead time: 21+ days</span>
+          </td>
+          <td>
+            <span class="pen-tag pen-rej">ORDER REJECTED</span><br>
+            <span class="pen-tag pen-warn">SEASONAL LOSS RISK</span><br>
+            <span style="font-size:9px;color:var(--rd)">Once-a-year purchase window</span>
+          </td>
+          <td>🔴</td>
+        </tr>
+
+        <!-- ─── ROW 6 ─── -->
+        <tr class="row-critical" data-cat="safety" data-gate="PP" data-risk="critical">
+          <td>
+            <span class="crit-dot rd"></span>
+            <span class="td-cat c-hi">CRITICAL</span><br>
+            <strong>Electrical Safety Certification</strong><br>
+            <span style="font-size:10px;color:var(--mt)">RCM compliance, electrical authority certificate (5-year validity), applicable to all electrical equipment. Certificate must not expire within 12 months of shipment date.</span>
+          </td>
+          <td><span class="req-tag">Electrical Safety</span><br><span class="req-tag">High Risk</span></td>
+          <td>
+            <span style="font-size:10px;color:var(--mt)">Electrical Equipment QA V1</span><br>
+            <span style="font-size:9px;color:var(--ln)">RCM · ACMA · 5-yr cert</span>
+          </td>
+          <td>
+            <span class="gate-badge g3">G3 · Safety Cert</span><br>
+            <span style="font-size:9px;color:var(--mt)">Also: G1 (driver spec)</span><br>
+            <span style="font-size:9px;color:var(--am)">2–4 weeks lead time</span>
+          </td>
+          <td>
+            <span class="pen-tag pen-rej">ORDER REJECTED</span><br>
+            <span class="pen-tag pen-hold">Re-source decision</span><br>
+            <span style="font-size:9px;color:var(--rd)">Cert expiry = goods seized</span>
+          </td>
+          <td>🔴</td>
+        </tr>
+
+        <!-- ─── ROW 7 ─── -->
+        <tr data-cat="compliance" data-gate="FI" data-risk="major">
+          <td>
+            <span class="crit-dot am"></span>
+            <span class="td-cat c-me">MAJOR</span><br>
+            <strong>Final Inspection Report (FIR) — Pre-Shipment</strong><br>
+            <span style="font-size:10px;color:var(--mt)">FIR MUST be sent to Officeworks PRIOR to release of shipment. Any failed areas must be highlighted with a corrective action plan. Uncorrectable issues require commercial decision.</span>
+          </td>
+          <td><span class="req-tag">Inspection</span><br><span class="req-tag">Major Risk</span></td>
+          <td>
+            <span style="font-size:10px;color:var(--mt)">Testing &amp; Inspection V4</span><br>
+            <span style="font-size:9px;color:var(--ln)">Sec 9.1 · AS1199</span>
+          </td>
+          <td>
+            <span class="gate-badge fi">FI · Final Inspection</span><br>
+            <span style="font-size:9px;color:var(--mt)">Goods: 100% done</span><br>
+            <span style="font-size:9px;color:var(--mt)">Packed: 80% complete</span>
+          </td>
+          <td>
+            <span class="pen-tag pen-hold">SHIPMENT ON HOLD</span><br>
+            <span class="pen-tag pen-rej">May lead to rejection</span><br>
+            <span style="font-size:9px;color:var(--am)">Buyer / QM commercial decision</span>
+          </td>
+          <td>🟡</td>
+        </tr>
+
+        <!-- ─── ROW 8 ─── -->
+        <tr data-cat="compliance" data-gate="FI" data-risk="major">
+          <td>
+            <span class="crit-dot am"></span>
+            <span class="td-cat c-me">MAJOR</span><br>
+            <strong>AQL Defect Standards — Critical / Major / Minor</strong><br>
+            <span style="font-size:10px;color:var(--mt)">AQL 0 (critical) · 2.5 (major) · 4.0 (minor). Sampling per AS1199 General Inspection Level II. ANY critical defect = automatic fail. Order can fail for major or minor defects.</span>
+          </td>
+          <td><span class="req-tag">Quality Standard</span><br><span class="req-tag">Major Risk</span></td>
+          <td>
+            <span style="font-size:10px;color:var(--mt)">Testing &amp; Inspection V4</span><br>
+            <span style="font-size:9px;color:var(--ln)">Appendix A · AS1199</span>
+          </td>
+          <td>
+            <span class="gate-badge fi">FI · Final Inspection</span><br>
+            <span style="font-size:9px;color:var(--mt)">100% goods ready</span><br>
+            <span style="font-size:9px;color:var(--rd)">AQL 0 = zero tolerance</span>
+          </td>
+          <td>
+            <span class="pen-tag pen-rej">ORDER REJECTED</span><br>
+            <span class="pen-tag pen-cost">Re-work @ supplier cost</span><br>
+            <span style="font-size:9px;color:var(--mt)">Re-inspection required</span>
+          </td>
+          <td>🟡</td>
+        </tr>
+
+        <!-- ─── ROW 9 ─── -->
+        <tr data-cat="compliance" data-gate="G1" data-risk="major">
+          <td>
+            <span class="crit-dot am"></span>
+            <span class="td-cat c-me">MAJOR</span><br>
+            <strong>Material / FSC / CARB Certification</strong><br>
+            <span style="font-size:10px;color:var(--mt)">FSC chain of custody required for wood products. CARB Phase 2 compliance for MDF/plywood/particleboard. Material grade and alloy specs must be confirmed before production starts.</span>
+          </td>
+          <td><span class="req-tag">Material Cert</span><br><span class="req-tag">Major Risk</span></td>
+          <td>
+            <span style="font-size:10px;color:var(--mt)">Furniture QA Guide · Metal</span><br>
+            <span style="font-size:9px;color:var(--ln)">FSC · CARB Phase 2</span>
+          </td>
+          <td>
+            <span class="gate-badge g1">G1 · Material Cert</span><br>
+            <span style="font-size:9px;color:var(--mt)">Pre-production sign-off</span>
+          </td>
+          <td>
+            <span class="pen-tag pen-rej">PRODUCTION HALTED</span><br>
+            <span class="pen-tag pen-cost">Re-source materials</span><br>
+            <span style="font-size:9px;color:var(--mt)">Timeline delay</span>
+          </td>
+          <td>🟡</td>
+        </tr>
+
+        <!-- ─── ROW 10 ─── -->
+        <tr data-cat="safety" data-gate="FI" data-risk="critical">
+          <td>
+            <span class="crit-dot rd"></span>
+            <span class="td-cat c-hi">CRITICAL</span><br>
+            <strong>Foreign Object / Safety Hazard — Zero Tolerance</strong><br>
+            <span style="font-size:10px;color:var(--mt)">Needles, knives/blades, insects/eggs, hair, mould, mildew, odour, dirt/dust must NOT be found in any product or packaging. Hair/insects in toys, foodware, water bottles = CRITICAL defect.</span>
+          </td>
+          <td><span class="req-tag">Safety / Hygiene</span><br><span class="req-tag">Critical</span></td>
+          <td>
+            <span style="font-size:10px;color:var(--mt)">Testing &amp; Inspection V4</span><br>
+            <span style="font-size:9px;color:var(--ln)">Sec 10 · ACL · ISO 8124</span>
+          </td>
+          <td>
+            <span class="gate-badge fi">FI · Safety Inspection</span><br>
+            <span style="font-size:9px;color:var(--mt)">All stages</span><br>
+            <span style="font-size:9px;color:var(--rd)">Zero tolerance</span>
+          </td>
+          <td>
+            <span class="pen-tag pen-rej">100% REJECTION</span><br>
+            <span class="pen-tag pen-hold">Full recall risk</span><br>
+            <span style="font-size:9px;color:var(--rd)">ACL liability · consumer harm</span>
+          </td>
+          <td>🔴</td>
+        </tr>
+
+        <!-- ─── ROW 11 ─── -->
+        <tr data-cat="compliance" data-gate="G1 G2" data-risk="major">
+          <td>
+            <span class="crit-dot am"></span>
+            <span class="td-cat c-me">MAJOR</span><br>
+            <strong>Sample Approval — Pre-Production Sign-Off (PP Sample ★)</strong><br>
+            <span style="font-size:10px;color:var(--mt)">PP Sample must be submitted for written buyer approval BEFORE mass production begins. Minimum 3 samples: factory, agent, buyer. Any material change = new approval required. Changes without OW consent void approval.</span>
+          </td>
+          <td><span class="req-tag">Sample Approval</span><br><span class="req-tag">Major Risk</span></td>
+          <td>
+            <span style="font-size:10px;color:var(--mt)">Stationery Manual · Furniture</span><br>
+            <span style="font-size:9px;color:var(--ln)">Standard Supply Terms</span>
+          </td>
+          <td>
+            <span class="gate-badge pp">★ PP Sample</span><br>
+            <span style="font-size:9px;color:var(--mt)">Written sign-off only</span><br>
+            <span style="font-size:9px;color:var(--am)">G1–G5 + FI</span>
+          </td>
+          <td>
+            <span class="pen-tag pen-rej">PRODUCTION INVALID</span><br>
+            <span class="pen-tag pen-cost">Re-sample + re-test costs</span><br>
+            <span style="font-size:9px;color:var(--rd)">Timeline + cost impact</span>
+          </td>
+          <td>🟡</td>
+        </tr>
+
+        <!-- ─── ROW 12 ─── -->
+        <tr data-cat="compliance" data-gate="FI" data-risk="major">
+          <td>
+            <span class="crit-dot am"></span>
+            <span class="td-cat c-me">MAJOR</span><br>
+            <strong>Packaging &amp; Labelling Compliance</strong><br>
+            <span style="font-size:10px;color:var(--mt)">Correct brand name, country of origin, barcode (GTIN/EAN-13), ITF-14 on outer, batch code, artwork date code. Labels must match approved artwork specs exactly. Regulatory warnings required.</span>
+          </td>
+          <td><span class="req-tag">Labelling</span><br><span class="req-tag">Major Risk</span></td>
+          <td>
+            <span style="font-size:10px;color:var(--mt)">Testing &amp; Inspection V4</span><br>
+            <span style="font-size:9px;color:var(--ln)">Sec 3 · Appendix C</span>
+          </td>
+          <td>
+            <span class="gate-badge fi">FI · Packaging Check</span><br>
+            <span style="font-size:9px;color:var(--mt)">G4 (artwork) + FI</span>
+          </td>
+          <td>
+            <span class="pen-tag pen-rej">LABELS REJECTED</span><br>
+            <span class="pen-tag pen-cost">Re-print + re-stick</span><br>
+            <span style="font-size:9px;color:var(--mt)">Shipment delay</span>
+          </td>
+          <td>🟡</td>
+        </tr>
+
+        <!-- ─── ROW 13 ─── -->
+        <tr data-cat="compliance" data-gate="PP FI" data-risk="major">
+          <td>
+            <span class="crit-dot am"></span>
+            <span class="td-cat c-me">MAJOR</span><br>
+            <strong>Compliance Folder / Document Pack</strong><br>
+            <span style="font-size:10px;color:var(--mt)">Suppliers must maintain compliance folder per product: PSF, raw material checks, in-line + final inspection reports, artwork, sealed sample, test reports, instruction manuals. Must be accessible for OW inspection.</span>
+          </td>
+          <td><span class="req-tag">Documentation</span><br><span class="req-tag">Major Risk</span></td>
+          <td>
+            <span style="font-size:10px;color:var(--mt)">Testing &amp; Inspection V4</span><br>
+            <span style="font-size:9px;color:var(--ln)">Sec 4 · Compliance Folder</span>
+          </td>
+          <td>
+            <span class="gate-badge pp">★ PP Sample</span><br>
+            <span class="gate-badge fi">FI</span><br>
+            <span style="font-size:9px;color:var(--mt)">All stages ongoing</span>
+          </td>
+          <td>
+            <span class="pen-tag pen-warn">OW AUDIT FINDING</span><br>
+            <span class="pen-tag pen-hold">Shipment withheld</span><br>
+            <span style="font-size:9px;color:var(--mt)">Until docs provided</span>
+          </td>
+          <td>🟡</td>
+        </tr>
+
+        <!-- ─── ROW 14 ─── -->
+        <tr data-cat="testing" data-gate="G1" data-gate2="PP" data-risk="major">
+          <td>
+            <span class="crit-dot am"></span>
+            <span class="td-cat c-me">MAJOR</span><br>
+            <strong>Color Swatch / Finish Swatch Approval</strong><br>
+            <span style="font-size:10px;color:var(--mt)">All color, finish, and surface treatment swatches must be approved before bulk production. Tolerance: ±5% max, not off-tone. Swatches must be representative of mass production (fired, finished, not just submitted).</span>
+          </td>
+          <td><span class="req-tag">Aesthetics</span><br><span class="req-tag">Major Risk</span></td>
+          <td>
+            <span style="font-size:10px;color:var(--mt)">Stationery Manual Sec 4.2</span><br>
+            <span style="font-size:9px;color:var(--ln)">Colour tolerance ±5%</span>
+          </td>
+          <td>
+            <span class="gate-badge g2">G2 · Swatch Approval</span><br>
+            <span style="font-size:9px;color:var(--mt)">Before bulk surface treatment</span>
+          </td>
+          <td>
+            <span class="pen-tag pen-rej">BULK REJECTED</span><br>
+            <span class="pen-tag pen-cost">Re-finish + re-test</span><br>
+            <span style="font-size:9px;color:var(--mt)">Timeline delay</span>
+          </td>
+          <td>🟡</td>
+        </tr>
+
+        <!-- ─── ROW 15 ─── -->
+        <tr data-cat="safety" data-gate="PP FI" data-risk="critical">
+          <td>
+            <span class="crit-dot rd"></span>
+            <span class="td-cat c-hi">CRITICAL</span><br>
+            <strong>Structural / Functional Safety Test</strong><br>
+            <span style="font-size:10px;color:var(--mt)">ASTM F2057 tip-over test (case goods), structural load tests, function tests. Products must be fully assembled for PP. Malfunction, sharp edges, strangulation hazard, small parts = CRITICAL defect.</span>
+          </td>
+          <td><span class="req-tag">Structural Safety</span><br><span class="req-tag">High Risk</span></td>
+          <td>
+            <span style="font-size:10px;color:var(--mt)">Furniture QA Guide · Lighting</span><br>
+            <span style="font-size:9px;color:var(--ln)">ASTM F2057 · UL 1598 · EN</span>
+          </td>
+          <td>
+            <span class="gate-badge g4">G4 · Structural Test</span><br>
+            <span class="gate-badge pp">★ PP Sample</span><br>
+            <span style="font-size:9px;color:var(--rd)">Fully assembled</span>
+          </td>
+          <td>
+            <span class="pen-tag pen-rej">ORDER REJECTED</span><br>
+            <span class="pen-tag pen-cost">Redesign + re-test</span><br>
+            <span style="font-size:9px;color:var(--rd)">Consumer injury risk</span>
+          </td>
+          <td>🔴</td>
+        </tr>
+
+        <!-- ─── ROW 16 ─── -->
+        <tr data-cat="compliance" data-gate="PP FI" data-risk="major">
+          <td>
+            <span class="crit-dot am"></span>
+            <span class="td-cat c-me">MAJOR</span><br>
+            <strong>Pre-Production Meeting (PPM) — Mandatory</strong><br>
+            <span style="font-size:10px;color:var(--mt)">OW requires a thorough pre-production meeting with key factory stakeholders BEFORE production starts. Must cover: issues from product development, buyer comments, production checklist.</span>
+          </td>
+          <td><span class="req-tag">Process Control</span><br><span class="req-tag">Major Risk</span></td>
+          <td>
+            <span style="font-size:10px;color:var(--mt)">Testing &amp; Inspection V4</span><br>
+            <span style="font-size:9px;color:var(--ln)">Sec 6 · PPM mandatory</span>
+          </td>
+          <td>
+            <span class="gate-badge g1">G1 · PPM</span><br>
+            <span style="font-size:9px;color:var(--mt)">Before production starts</span>
+          </td>
+          <td>
+            <span class="pen-tag pen-warn">OW QUALITY ALERT</span><br>
+            <span class="pen-tag pen-cost">Risk of downstream defects</span><br>
+            <span style="font-size:9px;color:var(--mt)">No PPM = production at risk</span>
+          </td>
+          <td>🟡</td>
+        </tr>
+
+        <!-- ─── ROW 17 ─── -->
+        <tr data-cat="testing" data-gate="G3 G4" data-risk="critical">
+          <td>
+            <span class="crit-dot rd"></span>
+            <span class="td-cat c-hi">CRITICAL</span><br>
+            <strong>EMC / EMI Testing (Electronics)</strong><br>
+            <span style="font-size:10px;color:var(--mt)">FCC Part 15 (US) / CE EMC (EU) for any electronic driver, LED, or wireless component. Valid for 2 years if no component/design change. Required before shipment for any luminaire or electronic product.</span>
+          </td>
+          <td><span class="req-tag">Electrical EMC</span><br><span class="req-tag">High Risk</span></td>
+          <td>
+            <span style="font-size:10px;color:var(--mt)">Lighting QA · Electrical V1</span><br>
+            <span style="font-size:9px;color:var(--ln)">FCC Part 15 · CE EMC · 2 yrs</span>
+          </td>
+          <td>
+            <span class="gate-badge g3">G3 · EMC/EMI</span><br>
+            <span style="font-size:9px;color:var(--mt)">Also: G4 (FCC/CE cert)</span><br>
+            <span style="font-size:9px;color:var(--am)">2–4 weeks lead time</span>
+          </td>
+          <td>
+            <span class="pen-tag pen-rej">SHIPMENT BLOCKED</span><br>
+            <span class="pen-tag pen-cost">Re-test @ supplier cost</span><br>
+            <span style="font-size:9px;color:var(--rd)">Cannot ship electronics</span>
+          </td>
+          <td>🔴</td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <!-- RIGHT SIDEBAR -->
+  <div class="side">
+
+    <!-- CRITICAL BOT GATES -->
+    <div class="crit-card">
+      <div class="crit-head">
+        <div class="crit-dot crit-dot rd" style="background:rgba(239,68,68,.15);color:var(--rd);display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:11px">⚠</div>
+        <div>
+          <div class="crit-title">🔥 Critical Stages — BOT Gates</div>
+          <div class="crit-sub">Highest risk + longest lead time · cannot compress</div>
+        </div>
+      </div>
+      <div class="crit-list">
+        <div class="crit-row">
+          <div class="ci">
+            <div class="ci-n">🧪 Salt Spray + UV Weathering</div>
+            <div class="ci-d">Outdoor furniture steel. ASTM B117 500 hrs = 21 days minimum. MUST start Day 1. Seasonal products — miss the window = full season lost.</div>
+          </div>
+          <span class="ci-g rd">BOT · G3</span>
+        </div>
+        <div class="crit-row">
+          <div class="ci">
+            <div class="ci-n">☣️ Formaldehyde / VOC Test</div>
+            <div class="ci-d">CARB Phase 2 composite wood (MDF/ply/particleboard). 7–14 days. MUST start Day 1. Any delay cascades to all downstream gates.</div>
+          </div>
+          <span class="ci-g rd">BOT · G3</span>
+        </div>
+        <div class="crit-row">
+          <div class="ci">
+            <div class="ci-n">🔬 REACH / Heavy Metal Test</div>
+            <div class="ci-d">Cr VI, nickel, lead, cadmium. 3–5 days. Applies to ALL metal artware, furniture hardware, children's items, jewellery. Must pass before bulk finishing.</div>
+          </div>
+          <span class="ci-g rd">G3</span>
+        </div>
+        <div class="crit-row">
+          <div class="ci">
+            <div class="ci-n">⚡ Electrical Safety Certification</div>
+            <div class="ci-d">RCM + electrical authority cert (5-year). Must not expire within 12 months of shipment. 2–4 weeks to obtain. Planning required 60+ days ahead.</div>
+          </div>
+          <span class="ci-g rd">G3</span>
+        </div>
+        <div class="crit-row">
+          <div class="ci">
+            <div class="ci-n">★ PP Sample — Written Approval</div>
+            <div class="ci-d">UNIVERSAL gate for ALL 19 product types. Written sign-off required. Any changes to product = new PP approval. No exceptions. Blocks all mass production.</div>
+          </div>
+          <span class="ci-g pp">★ BOT · PP</span>
+        </div>
+        <div class="crit-row">
+          <div class="ci">
+            <div class="ci-n">🔍 Final Inspection (AQL 0 Critical)</div>
+            <div class="ci-d">FIR must reach OW before shipment. Zero tolerance for critical defects. Any foreign object (needle, insect, hair) = 100% rejection. ACL liability exposure.</div>
+          </div>
+          <span class="ci-g rd">FI</span>
+        </div>
+        <div class="crit-row">
+          <div class="ci">
+            <div class="ci-n">🏺 Glost Firing (Ceramic BOT)</div>
+            <div class="ci-d">Most expensive gate in ceramics. Cooling too fast = dunting cracks. Pieces touching = fused together. No compression possible.</div>
+          </div>
+          <span class="ci-g am">BOT · G3</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PENALTY MATRIX -->
+    <div class="pen-card">
+      <div class="pen-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--rd)" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Penalty Matrix — Consequences for Non-Compliance
+      </div>
+      <div class="pen-body">
+        <div class="pen-row rej">
+          <div class="pen-icon">🚫</div>
+          <div class="pen-c">
+            <div class="pen-t">Order / Shipment Rejection</div>
+            <div class="pen-d">Critical defects (AQL 0), failed mandatory tests, no cert, foreign objects found. Entire order rejected. Cannot proceed to stores.</div>
+          </div>
+          <span class="pen-lvl cr">CRITICAL</span>
+        </div>
+        <div class="pen-row cost">
+          <div class="pen-icon">💸</div>
+          <div class="pen-c">
+            <div class="pen-t">All Re-Testing Costs — Supplier Liability</div>
+            <div class="pen-d">Any failed test = re-test at supplier's cost. Changes required after test failure = full re-test cycle. No cost relief from OW.</div>
+          </div>
+          <span class="pen-lvl mj">MAJOR</span>
+        </div>
+        <div class="pen-row hold">
+          <div class="pen-icon">⏸</div>
+          <div class="pen-c">
+            <div class="pen-t">Commercial Decision Required</div>
+            <div class="pen-d">Uncorrectable defects must be escalated to OW Quality &amp; Product Safety Manager + Buyer + Buying Manager. Commercial acceptance or rejection — no automatic pass.</div>
+          </div>
+          <span class="pen-lvl mj">MAJOR</span>
+        </div>
+        <div class="pen-row hold">
+          <div class="pen-icon">📦</div>
+          <div class="pen-c">
+            <div class="pen-t">Shipment On Hold</div>
+            <div class="pen-d">FIR not received before shipment, missing compliance docs, cert expiring soon. Shipment held until documentation resolved.</div>
+          </div>
+          <span class="pen-lvl mj">MAJOR</span>
+        </div>
+        <div class="pen-row warn">
+          <div class="pen-icon">⚠️</div>
+          <div class="pen-c">
+            <div class="pen-t">Australian Consumer Law — Legal Exposure</div>
+            <div class="pen-d">False/misleading representations about standard, quality, or safety. ACL liability, product recall risk, ACCC enforcement. Cannot be contracted out of.</div>
+          </div>
+          <span class="pen-lvl cr">CRITICAL</span>
+        </div>
+        <div class="pen-row warn">
+          <div class="pen-icon">🎯</div>
+          <div class="pen-c">
+            <div class="pen-t">Seasonal / Timeline Loss</div>
+            <div class="pen-d">Outdoor furniture has one purchase window per year. Missing production gates = full season lost. No mid-season recovery possible.</div>
+          </div>
+          <span class="pen-lvl mj">MAJOR</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- WIP GATE LEGEND -->
+    <div class="leg-card">
+      <div class="leg-title">WIP Gate Reference</div>
+      <div class="leg-grid">
+        <div class="leg-item"><div class="leg-dot" style="background:var(--gn)"></div><span>G1 Material / Cert</span></div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--cy)"></div><span>G2 Swatch / Color</span></div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--am)"></div><span>G3 Compliance Test</span></div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--pp)"></div><span>G4 Structural/Safety</span></div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--or)"></div><span>G5 (if applicable)</span></div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--rd)"></div><span>★ PP Sample</span></div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--ln)"></div><span>FI Final Inspection</span></div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--rd)"></div><span>BOT = Bottleneck</span></div>
+      </div>
+      <hr class="leg-sep"/>
+      <div class="leg-row"><span class="leg-l">Risk:</span><span style="color:var(--rd)">🔴 Critical · Major</span></div>
+      <div class="leg-row"><span class="leg-l">AQL 0:</span><span style="color:var(--rd)">Zero tolerance (critical)</span></div>
+      <div class="leg-row"><span class="leg-l">AQL 2.5:</span><span style="color:var(--am)">Major defects</span></div>
+      <div class="leg-row"><span class="leg-l">AQL 4.0:</span><span style="color:var(--gn)">Minor defects</span></div>
+    </div>
+
+    <!-- OW DOCUMENTS -->
+    <div class="doc-card">
+      <div class="doc-head">📚 Officeworks Source Documents</div>
+      <div class="doc-body">
+        <div class="doc-item">
+          <div class="doc-icon">📘</div>
+          <div>
+            <div class="doc-t">Product Testing &amp; Inspection Req V4</div>
+            <div class="doc-s">May 2019 · 25 pages · Core compliance doc · Clause 5(e) basis</div>
+          </div>
+        </div>
+        <div class="doc-item">
+          <div class="doc-icon">📗</div>
+          <div>
+            <div class="doc-t">Testing &amp; QC Inspection Req Nov 2014 V3</div>
+            <div class="doc-s">Nov 2014 · AQL standards, defect classification, AS1199</div>
+          </div>
+        </div>
+        <div class="doc-item">
+          <div class="doc-icon">📕</div>
+          <div>
+            <div class="doc-t">Stationery Supplier Manual V1</div>
+            <div class="doc-s">Nov 2016 · Value Diamond, packaging, colour tolerance ±5%</div>
+          </div>
+        </div>
+        <div class="doc-item">
+          <div class="doc-icon">🪑</div>
+          <div>
+            <div class="doc-t">Furniture QA Guide V1-2016</div>
+            <div class="doc-s">Jan 2016 · FSC/CARB, structural load, assembly instructions</div>
+          </div>
+        </div>
+        <div class="doc-item">
+          <div class="doc-icon">⚡</div>
+          <div>
+            <div class="doc-t">Electrical Equipment V1</div>
+            <div class="doc-s">Jun 2016 · RCM, 5-yr cert, no expiry within 12mo of shipment</div>
+          </div>
+        </div>
+        <div class="doc-item">
+          <div class="doc-icon">🍶</div>
+          <div>
+            <div class="doc-t">Reusable Food &amp; Drinkware V1.1</div>
+            <div class="doc-s">Mar 2020 · Food contact, AS 2070, CA Prop 65</div>
+          </div>
+        </div>
+        <div class="doc-item">
+          <div class="doc-icon">🦠</div>
+          <div>
+            <div class="doc-t">Mould Prevention Guide V1</div>
+            <div class="doc-s">May 2019 · Moisture control, storage, cargo inspection</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end sidebar -->
+</div><!-- end main -->
+
+</div><!-- end d -->
+
+<script>
+// ── FILTER LOGIC ──
+const filterBtns = document.querySelectorAll('.fbtn[data-filter]');
+const gateBtns = document.querySelectorAll('.fbtn[data-gate]');
+const rows = document.querySelectorAll('#reqTable tbody tr');
+const searchInput = document.getElementById('searchInput');
+
+let activeFilter = 'all';
+let activeGate = 'all';
+
+function applyFilters() {
+  rows.forEach(row => {
+    const cat = row.dataset.cat;
+    const gate = row.dataset.gate;
+    const risk = row.dataset.risk;
+    const text = row.textContent.toLowerCase();
+
+    let show = true;
+    if (activeFilter !== 'all') {
+      if (activeFilter === 'critical') {
+        if (!row.classList.contains('row-critical') && risk !== 'critical') show = false;
+      } else {
+        if (!cat.includes(activeFilter)) show = false;
+      }
+    }
+    if (activeGate !== 'all') {
+      if (!gate.includes(activeGate)) show = false;
+    }
+    // search
+    const q = searchInput.value.toLowerCase().trim();
+    if (q && !text.includes(q)) show = false;
+
+    row.style.display = show ? '' : 'none';
+  });
+}
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    applyFilters();
+  });
+});
+
+gateBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    gateBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeGate = btn.dataset.gate;
+    applyFilters();
+  });
+});
+
+searchInput.addEventListener('input', applyFilters);
+</script>
+
+</body>
+</html>
